@@ -1,14 +1,11 @@
 export default function NotesLayout({
-  children,
-  modal,
+  children
 }: {
   children: React.ReactNode;
-  modal: React.ReactNode;
 }) {
   return (
     <>
       {children}
-      {modal}
     </>
   );
 }

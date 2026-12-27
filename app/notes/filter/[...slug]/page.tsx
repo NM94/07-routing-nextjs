@@ -20,7 +20,7 @@ const tags: NoteTag[] = [
 ];
 
 interface FilteredNotesPageProps {
-  params: Promise<{ slug?: string[] }>;
+  params: Promise<{ slug: string[] }>;
 }
 
 export default async function FilteredNotesPage({
@@ -28,14 +28,13 @@ export default async function FilteredNotesPage({
 }: FilteredNotesPageProps) {
   const { slug } = await params;
 
-  if (slug && slug.length > 1) {
+  if (slug.length !== 1) {
     notFound();
   }
 
-  const selectedTag = slug?.[0];
+  const selectedTag = slug[0];
 
   if (
-    selectedTag &&
     selectedTag !== 'all' &&
     !tags.includes(selectedTag as NoteTag)
   ) {
@@ -43,9 +42,9 @@ export default async function FilteredNotesPage({
   }
 
   const tag =
-    selectedTag && selectedTag !== 'all'
-      ? selectedTag
-      : undefined;
+    selectedTag === 'all'
+      ? undefined
+      : selectedTag;
 
   const queryClient = new QueryClient();
 
