@@ -5,7 +5,7 @@ import {
 } from '@tanstack/react-query';
 import { notFound } from 'next/navigation';
 
-import NotesClient from '../../Notes.client';
+import NotesClient from './Notes.client';
 import { fetchNotes } from '@/lib/api';
 import type { NoteTag } from '@/types/note';
 
