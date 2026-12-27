@@ -5,7 +5,7 @@ import {
 } from '@tanstack/react-query';
 
 import NotesClient from './Notes.client';
-import { fetchNotes } from '../../lib/api';
+import { fetchNotes } from '@/lib/api';
 
 const PER_PAGE = 12;
 
@@ -13,7 +13,7 @@ export default async function NotesPage() {
   const queryClient = new QueryClient();
 
   await queryClient.prefetchQuery({
-    queryKey: ['notes', 1, PER_PAGE, ''],
+    queryKey: ['notes', 1, PER_PAGE, '', 'all'],
     queryFn: () =>
       fetchNotes({
         page: 1,

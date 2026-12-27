@@ -26,7 +26,11 @@ import css from './NotesPage.module.css';
 
 const PER_PAGE = 12;
 
-export default function NotesClient() {
+interface NotesClientProps {
+  tag?: string;
+}
+
+export default function NotesClient({ tag }: NotesClientProps) {
   const queryClient = useQueryClient();
 
   const [page, setPage] = useState(1);
@@ -48,12 +52,13 @@ export default function NotesClient() {
   };
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['notes', page, PER_PAGE, search],
+    queryKey: ['notes', page, PER_PAGE, search, tag ?? 'all'],
     queryFn: () =>
       fetchNotes({
         page,
         perPage: PER_PAGE,
         search,
+        ...(tag ? { tag } : {}),
       }),
   });
 
